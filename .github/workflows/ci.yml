@@ -1,0 +1,28 @@
+name: Kiem Thu va Đuc Docker Image
+
+# 1. Sự kiện kích hoạt (Cò súng)
+on:
+  push:
+    branches:
+      - main
+
+# 2. Các nhóm công việc cần làm
+jobs:
+  build-image:
+    # 3. Yêu cầu GitHub cấp cho 1 máy chủ Ubuntu mới tinh
+    runs-on: ubuntu-latest
+
+    # 4. Trình tự các bước thực hiện trên máy chủ đó
+    steps:
+      - name: Bước 1 - Kéo mã nguồn từ GitHub về máy ảo
+        uses: actions/checkout@v4
+
+      - name: Bước 2 - Thiết lập môi trường Docker
+        uses: docker/setup-buildx-action@v3
+
+      - name: Bước 3 - Tiến hành đúc Image (Run Command)
+        run: |
+          echo "Bắt đầu đúc Image my-custom-web..."
+          docker build -t my-custom-web:latest .
+          echo "Kiểm tra danh sách Image sau khi đúc:"
+          docker images
